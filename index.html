@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>孟函冰 · 前端开发实习生简历</title>
+    <!-- 使用柔和现代风格，完全适配老师模板需求，包含完整信息与项目展示 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 40px 24px;
+        }
+
+        /* 简历卡片容器 */
+        .resume-card {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* 内边距整体 */
+        .resume-inner {
+            padding: 40px 48px;
+        }
+
+        /* 头部区域 */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 28px;
+            margin-bottom: 32px;
+        }
+
+        .name-title h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .name-title .job-tag {
+            background: #e6f0ff;
+            color: #1e4bd2;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .contact-info {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            background: #f8fafc;
+            padding: 12px 20px;
+            border-radius: 24px;
+        }
+
+        .contact-info p {
+            margin: 4px 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .contact-info i.emoji {
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        /* 通用区块样式 */
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-left: 5px solid #3b82f6;
+            padding-left: 16px;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        /* 教育背景卡片 */
+        .edu-item {
+            background: #f9fafc;
+            padding: 18px 22px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .edu-degree {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0f172a;
+        }
+
+        .edu-date {
+            color: #3b82f6;
+            font-weight: 500;
+            margin: 6px 0 8px 0;
+        }
+
+        .course-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .course-badge {
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #1e40af;
+        }
+
+        /* 技能表格 - 类似老师模板的整洁表格风格 */
+        .skills-table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .skills-table th {
+            background: #f1f5f9;
+            text-align: left;
+            padding: 14px 18px;
+            font-weight: 700;
+            color: #1e293b;
+            width: 140px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .skills-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #eef2f6;
+            color: #334155;
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        .skills-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 项目卡片 */
+        .project-item {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            transition: box-shadow 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .project-item:hover {
+            box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.1);
+            border-color: #cbdff2;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .project-stack {
+            font-size: 0.8rem;
+            font-family: monospace;
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        .project-desc {
+            margin-top: 12px;
+            padding-left: 8px;
+            list-style-type: none;
+        }
+
+        .project-desc li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .project-desc li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+        }
+
+        .project-link {
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+
+        .project-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #b9d0f8;
+        }
+
+        .project-link a:hover {
+            color: #1e3a8a;
+        }
+
+        /* 实践和软实力 */
+        .practice-list {
+            background: #f8fafc;
+            padding: 20px 24px;
+            border-radius: 20px;
+            list-style: none;
+        }
+
+        .practice-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .practice-list li strong {
+            font-weight: 600;
+            min-width: 100px;
+        }
+
+        .self-eval {
+            background: linear-gradient(115deg, #f8fcff 0%, #ffffff 100%);
+            padding: 24px 28px;
+            border-radius: 24px;
+            border: 1px solid #e9f0f9;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        hr {
+            margin: 24px 0 16px;
+            border: none;
+            height: 1px;
+            background: #e2edf7;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c86a3;
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #eef2f0;
+        }
+
+        @media (max-width: 760px) {
+            .resume-inner {
+                padding: 24px 20px;
+            }
+            .header {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .contact-info {
+                text-align: left;
+                width: 100%;
+            }
+            .contact-info p {
+                justify-content: flex-start;
+            }
+            .section-title {
+                font-size: 1.35rem;
+            }
+            .skills-table th, .skills-table td {
+                padding: 10px 12px;
+                display: table-cell;
+            }
+        }
+
+        button.copy-tip {
+            display: none;
+        }
+        a {
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+<div class="resume-card">
+    <div class="resume-inner">
+        <!-- 头部信息 -->
+        <div class="header">
+            <div class="name-title">
+                <h1>孟函冰</h1>
+                <div class="job-tag">⚡ 前端开发实习生 / 全栈开发实习生 / AI应用开发实习生</div>
+            </div>
+            <div class="contact-info">
+                <p>📞 15542090228</p>
+                <p>📧 2559064808@qq.com</p>
+                <p>📍 辽宁省大连市</p>
+                <p>🎓 本科 · 2026届</p>
+            </div>
+        </div>
+
+        <!-- 教育背景 -->
+        <div class="section">
+            <div class="section-title">📖 教育背景</div>
+            <div class="edu-item">
+                <div class="edu-degree">大连东软信息学院 · 计算机科学与技术专业 本科</div>
+                <div class="edu-date">2023.09 – 2026.04</div>
+                <div><strong>核心课程：</strong>数据结构、Java/Python/C语言、数据库、计算机网络、OpenHarmony开发、互联网应用开发技术、高级网页设计、Web架构</div>
+                <div class="course-list">
+                    <span class="course-badge">成绩良好</span>
+                    <span class="course-badge">专业基础扎实</span>
+                    <span class="course-badge">全栈/前端/鸿蒙/AI开发</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 专业技能 (表格风格 完全对标老师模板) -->
+        <div class="section">
+            <div class="section-title">🛠️ 专业技能</div>
+            <div class="skills-table-wrapper">
+                <table class="skills-table">
+                    <tr>
+                        <th>前端</th>
+                        <td>HTML5/CSS3/JavaScript/TypeScript/ES6、Vue3 + Pinia + ElementPlus/Vant、React、Electron、Uniapp（小程序开发）、Nuxt、数据大屏、数据可视化（ECharts/DataV/G6/D3.js/Three.js/Mermaid/SVG/Canvas）、Mock（json-server）</td>
+                    </tr>
+                    <tr>
+                        <th>AI 与知识库</th>
+                        <td>AI 工具：CodeBuddy、Trae、Claude Code、Skill、MCP；LangChain、RAG 知识库开发、AI 原型设计</td>
+                    </tr>
+                    <tr>
+                        <th>后端框架</th>
+                        <td>Spring Boot、MyBatis/MyBatis-Plus、Koa2、Express、REST API</td>
+                    </tr>
+                    <tr>
+                        <th>数据库与工具</th>
+                        <td>MySQL、Redis、MySQL Workbench</td>
+                    </tr>
+                    <tr>
+                        <th>移动端</th>
+                        <td>OpenHarmony（鸿蒙，ArkTS）、Android（Java）</td>
+                    </tr>
+                    <tr>
+                        <th>工程化与版本控制</th>
+                        <td>Git（GitHub/Gitee）、Docker、错误调试、全栈部署</td>
+                    </tr>
+                    <tr>
+                        <th>软实力</th>
+                        <td>学习能力强，快速上手 LangChain、RAG、数据可视化等前沿技术；熟练使用 AI 工具辅助开发，关注 AI 工程化与前端最佳实践；时间充裕，可长期稳定实习。</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 项目经历 精选3项 严格对标 -->
+        <div class="section">
+            <div class="section-title">🚀 项目经历</div>
+            
+            <div class="project-item">
+                <div class="project-title">
+                    <span>🐾 宠物商店管理系统（全栈开发）</span>
+                    <span class="project-stack">Spring Boot + MyBatis + MySQL + Vue</span>
+                </div>
+                <ul class="project-desc">
+                    <li>基于前后端分离架构，完成宠物、商品、订单、用户权限等模块开发与接口实现。</li>
+                    <li>独立设计 MySQL 数据库，完成增删改查、多表关联与事务处理。</li>
+                    <li>前端页面开发 & 接口联调，实现数据展示、查询提交等功能。</li>
+                    <li>使用 Git 做版本控制，借助 Trae AI 提升开发与调试效率。</li>
+                </ul>
+                <div class="project-link">🔗 项目地址：<a href="https://gitee.com/meng-hanbing_0/pet-shop-mgr" target="_blank" rel="noopener noreferrer">https://gitee.com/meng-hanbing_0/pet-shop-mgr</a></div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">
+                    <span>🚗 鸿蒙智能驾仓 — 车主 App（鸿蒙 + ArkTS）</span>
+                    <span class="project-stack">OpenHarmony + ArkTS + MVVM</span>
+                </div>
+                <ul class="project-desc">
+                    <li>基于 ArkTS 开发鸿蒙原生应用，完成注册登录、车控、状态查看、意见反馈等模块。</li>
+                    <li>封装 HTTP 工具类，实现 GET/POST/PUT/DELETE 接口调用与异常处理。</li>
+                    <li>MVVM 架构分层开发，完成数据持久化、路由与用户状态管理。</li>
+                    <li>掌握课堂所学鸿蒙开发全流程，可独立上线鸿蒙应用。</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">
+                    <span>📱 响应式移动端网站（仿闲鱼风格）</span>
+                    <span class="project-stack">HTML5 + CSS3 + JS + AJAX + JSON</span>
+                </div>
+                <ul class="project-desc">
+                    <li>仿照闲鱼开发 12 页自适应移动端网站，实现响应式布局与多端适配。</li>
+                    <li>完成轮播、表单验证、动态交互等功能，符合企业前端规范。</li>
+                    <li>通过 AJAX+JSON 实现数据动态渲染，代码清晰可维护。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 其他实践与成果 -->
+        <div class="section">
+            <div class="section-title">📌 其他实践与成果</div>
+            <ul class="practice-list">
+                <li><strong>✅ 版本控制</strong> — 熟练使用 Gitee 管理项目，具备规范版本控制能力，团队协作意识强。</li>
+                <li><strong>✅ 全栈技能延伸</strong> — 掌握 OpenHarmony、Web 架构、高级网页设计、AI 开发、数据可视化全套技能。</li>
+                <li><strong>✅ 实习保障</strong> — 每周可实习 4 天以上，可稳定实习半年，服从团队安排，快速融入开发节奏。</li>
+            </ul>
+        </div>
+
+        <!-- 自我评价 -->
+        <div class="section">
+            <div class="section-title">🌟 自我评价</div>
+            <div class="self-eval">
+                大连东软信息学院计算机专业在读，科班基础扎实，熟练掌握课堂所学全栈、前端、鸿蒙、AI 开发全套技术栈。<br/><br/>
+                前端精通 HTML/CSS/JS/Vue/Uniapp，熟悉数据可视化与响应式开发；后端掌握 Spring Boot+MyBatis+MySQL 全流程；鸿蒙方向熟练使用 ArkTS 开发原生应用；能使用 Trae 等 AI 工具提升开发效率，对 RAG、LangChain 等课堂所学 AI 技术有较强实践意愿。<br/><br/>
+                做事踏实负责，学习能力与执行力强，沟通协作良好；实习时间稳定充足，渴望在项目中落地课堂知识，快速成长为合格开发工程师。
+            </div>
+        </div>
+        <footer>
+            📍 孟函冰 · 在线简历 | 更新于2026年 · 期待前端/全栈/AI应用开发实习机会
+        </footer>
+    </div>
+</div>
+</body>
+</html>
